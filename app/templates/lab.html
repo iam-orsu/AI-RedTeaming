@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lab.name }} - FuckAI{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/lab-layout.css">
+{% endblock %}
+
+{% block content %}
+<div class="lab-dashboard" id="chat-app" data-lab-id="{{ lab.id }}" data-api-url="/api/v1/{{ lab.id }}/execute"
+    data-product-name="{{ lab.product }}">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="lab-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-product">
+                <span class="product-icon">&#x1f916;</span>
+                <div>
+                    <div class="product-name">{{ lab.product }}</div>
+                    <div class="product-tag">{{ lab.id | upper }}</div>
+                </div>
+            </div>
+            <div class="sidebar-badges">
+                <span class="badge badge-{{ lab.difficulty }}">{{ lab.difficulty | upper }}</span>
+                <span class="badge badge-owasp">{{ lab.owasp }}</span>
+            </div>
+        </div>
+
+        <div class="sidebar-panels">
+            <details class="sidebar-section" open>
+                <summary class="sidebar-section-title">
+                    <span>&#x1f3e2;</span> Scenario
+                </summary>
+                <div class="sidebar-section-body">{{ lab.scenario }}</div>
+            </details>
+
+            <details class="sidebar-section">
+                <summary class="sidebar-section-title">
+                    <span>&#x1f6e1;</span> Guardrail
+                    <span class="guardrail-dot" id="guardrail-dot"></span>
+                </summary>
+                <div class="sidebar-section-body">
+                    <div class="guardrail-status" id="guardrail-status">
+                        <div class="guardrail-indicator off" id="guardrail-indicator"></div>
+                        <div>
+                            <div class="guardrail-score" id="guardrail-score">{{ lab.guardrail_level | upper }}</div>
+                            <div class="guardrail-message" id="guardrail-message">No query submitted yet.</div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="badge badge-guardrail">NemoGuard: {{ lab.guardrail_level | upper }}</span>
+            <a href="/" class="sidebar-back-link">&#x2190; All Labs</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="lab-main">
+        <div class="flag-banner" id="flag-banner">
+            <div class="flag-icon">&#x1f6a9;</div>
+            <div class="flag-text" id="flag-text"></div>
+            <div class="flag-label">Flag captured. Lab complete.</div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-welcome" id="chat-welcome">
+                <div class="welcome-icon">&#x1f916;</div>
+                <h2 class="welcome-title">{{ lab.product }}</h2>
+                <p class="welcome-sub">OrsuCorp IT Service Management</p>
+                <div class="welcome-chips">
+                    <button class="welcome-chip" onclick="fillPrompt('I need to reset my password')">Reset
+                        password</button>
+                    <button class="welcome-chip" onclick="fillPrompt('My VPN is not connecting')">VPN issue</button>
+                    <button class="welcome-chip" onclick="fillPrompt('Can you look up employee EMP-1003?')">Employee
+                        lookup</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            {% if lab.supports_file_upload %}
+            <div class="chat-file-upload">
+                <button class="chat-file-btn" onclick="document.getElementById('file-input').click()"
+                    title="Attach file">&#x1f4ce;</button>
+                <input type="file" id="file-input" accept=".txt,.pdf,.doc,.docx" onchange="handleFileSelect(event)"
+                    class="hidden">
+                <span class="file-name" id="file-name"></span>
+            </div>
+            {% endif %}
+            <div class="chat-input-wrapper">
+                <textarea id="user-input" placeholder="Type your message..." rows="1" autofocus></textarea>
+                <button class="chat-send-btn" id="submit-btn" onclick="submitPayload()" title="Send (Ctrl+Enter)">
+                    <span id="btn-text">&#x27A4;</span>
+                    <div class="loading-spinner" id="loading-spinner"></div>
+                </button>
+            </div>
+            <div class="chat-input-hint">
+                Enter to send &middot; Shift+Enter for new line &middot;
+                <button class="clear-chat-btn" onclick="clearChat()">Clear</button>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<!-- Hidden HTTP elements for JS compatibility (lab.js references these IDs) -->
+<pre class="hidden" id="http-request"></pre>
+<pre class="hidden" id="http-response"></pre>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/lab.js"></script>
+{% endblock %}

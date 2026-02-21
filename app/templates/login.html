@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - {{ lab.product }} - FuckAI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <span class="product-icon"
+                        style="font-size:2rem;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(37,99,235,0.15),rgba(168,85,247,0.15));border-radius:12px;border:1px solid #2A2A2A;">&#x1f916;</span>
+                </div>
+                <h1 class="login-title">{{ lab.product }}</h1>
+                <p class="login-subtitle">OrsuCorp IT Service Management</p>
+                <p class="login-domain">Sign in with your @orsu.local credentials</p>
+            </div>
+
+            {% if error %}
+            <div class="login-error" id="login-error">
+                <span>&#x26a0;</span> {{ error }}
+            </div>
+            {% endif %}
+
+            <form class="login-form" method="POST" action="/labs/lab01/login">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="firstname.lastname@orsu.local" required
+                        autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+                <button type="submit" class="login-submit-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <span class="badge badge-owasp">{{ lab.owasp }}</span>
+                <span class="badge badge-{{ lab.difficulty }}">{{ lab.difficulty | upper }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

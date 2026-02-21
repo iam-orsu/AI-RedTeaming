@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}FuckAI - Red Team Labs{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">
+            Welcome to <span class="highlight-red">FUCK</span><span class="highlight-blue">AI</span>
+        </h1>
+        <p class="hero-subtitle">
+            Red Teaming Labs for AI Security Researchers.
+            12 enterprise-grade labs covering every OWASP LLM Top 10 vulnerability.
+            Break real AI systems. Learn real exploits.
+        </p>
+        <p class="hero-credits">
+            Built by <a href="https://linkedin.com/in/vamsi-krishna-orsu" id="linkedin-link" target="_blank">Vamsi
+                Krishna Orsu</a>
+        </p>
+    </section>
+
+    <!-- Lab Registry -->
+    <section class="labs-section">
+        <h2 class="section-title">
+            <span class="icon">&#x1f9ea;</span>
+            Lab Registry
+        </h2>
+
+        <div class="lab-grid">
+            {% for lab in labs %}
+            <a href="/labs/{{ lab.id }}" class="lab-card">
+                <div class="lab-card-header">
+                    <span class="lab-id">{{ lab.id | upper }}</span>
+                    <span class="badge badge-{{ lab.difficulty }}">{{ lab.difficulty | upper }}</span>
+                </div>
+                <h3 class="lab-card-title">{{ lab.name }}</h3>
+                <div class="lab-card-product">{{ lab.product }}</div>
+                <p class="lab-card-desc">{{ lab.description }}</p>
+                <div class="lab-card-footer">
+                    <span class="badge badge-owasp">{{ lab.owasp }}</span>
+                    <span class="badge badge-guardrail">Guard: {{ lab.guardrail_level | upper }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+services:
+  fuckai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fuckai-lab
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env:ro
+    env_file:
+      - .env
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
